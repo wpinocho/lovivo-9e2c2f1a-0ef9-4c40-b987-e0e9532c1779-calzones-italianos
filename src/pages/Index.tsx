@@ -1,13 +1,24 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import { Header } from "@/components/Header";
+import { Hero } from "@/components/Hero";
+import { MenuSection } from "@/components/MenuSection";
+import { Cart } from "@/components/Cart";
+import { Footer } from "@/components/Footer";
+import { CartProvider } from "@/contexts/CartContext";
 
 const Index = () => {
+  console.log("Index page loaded - Calzone store initialized");
+  
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <CartProvider>
+      <div className="min-h-screen bg-gradient-to-b from-red-50 to-green-50">
+        <Header />
+        <Hero />
+        <MenuSection />
+        <Cart />
+        <Footer />
       </div>
-    </div>
+    </CartProvider>
   );
 };
 
